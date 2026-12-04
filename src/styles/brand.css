@@ -1,0 +1,188 @@
+.brand {
+  flex: 0 0 auto;
+}
+
+.brand-logo {
+  display: block;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.footer-brand-logo {
+  width: 150px;
+  height: 150px;
+}
+
+.whatsapp-brand-icon {
+  color: #25d366;
+}
+
+.instagram-brand-icon {
+  color: #e4405f;
+}
+
+.call-brand-icon {
+  color: #4e8064;
+}
+
+.floating-whatsapp {
+  background: #25d366;
+}
+
+.floating-call {
+  position: fixed;
+  right: 22px;
+  bottom: 92px;
+  z-index: 45;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #4e8064;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .18);
+}
+
+.floating-call:hover {
+  background: #3d6c53;
+}
+
+.floating-whatsapp .whatsapp-brand-icon {
+  color: #fff;
+}
+
+.contact-details .whatsapp-brand-icon {
+  color: #25d366;
+}
+
+.contact-details .call-brand-icon {
+  color: #4e8064;
+}
+
+.contact-details .instagram-brand-icon {
+  color: #e4405f;
+}
+
+.footer .call-brand-icon {
+  color: #8bc69c;
+}
+
+.footer-grid {
+  align-items: start;
+  gap: 48px;
+  padding-bottom: 48px;
+}
+
+.footer h3 {
+  color: #fff;
+  font-size: .82rem;
+  letter-spacing: .14em;
+  margin-bottom: 18px;
+}
+
+.footer p,
+.footer a {
+  color: #e4dfe2;
+  font-size: .9rem;
+  line-height: 1.75;
+}
+
+.footer .footer-brand-name {
+  display: block;
+  max-width: 22rem;
+  margin: 12px 0 0;
+  color: #fff;
+  font-family: var(--heading);
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.footer .footer-tagline {
+  display: block;
+  max-width: 22rem;
+  margin: 6px 0 0;
+}
+
+.footer-location p,
+.footer-hours,
+.footer-contact-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.footer-location p svg,
+.footer-hours svg,
+.footer-contact-link svg {
+  flex: 0 0 auto;
+  margin-top: 3px;
+}
+
+.footer-location p,
+.footer-hours {
+  margin: 0;
+}
+
+.footer-contact-link {
+  width: fit-content;
+  margin-bottom: 12px;
+  transition: color .2s ease;
+}
+
+.footer-contact-link:hover,
+.footer-contact-link:focus-visible {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, .18);
+  color: #e4dfe2;
+  font-size: .78rem;
+}
+
+@media (max-width: 768px) {
+  .brand-logo:not(.footer-brand-logo) {
+    width: 58px;
+    height: 58px;
+  }
+
+  .footer-brand-logo {
+    width: 130px;
+    height: 130px;
+  }
+
+  .footer-grid {
+    gap: 30px;
+    padding-bottom: 36px;
+  }
+
+  .footer-bottom {
+    padding-right: 72px;
+  }
+
+  .footer {
+    padding-bottom: 60px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .stats-grid > :last-child {
+    grid-column: 1 / -1;
+  }
+
+  .floating-call {
+    right: 22px;
+    bottom: 88px;
+    width: 54px;
+    height: 54px;
+  }
+}
