@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Phone, MapPin, Clock } from 'lucide-react'
 import { whatsappUrl } from '../utils/whatsapp'
 import { InstagramIcon, WhatsAppIcon } from '../components/common/BrandIcons'
-import contactBanner from '../assets/contact-banner.png'
+import contactBanner from '../assets/contact-banner.webp'
 import '../styles/contact.css'
 
 export default function Contact() {
@@ -20,6 +20,9 @@ export default function Contact() {
           className="contact-banner-image"
           src={contactBanner}
           alt="Rainbow Luxury Unisex Salon & Spa services and brand banner"
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
         />
       </div>
     </section>

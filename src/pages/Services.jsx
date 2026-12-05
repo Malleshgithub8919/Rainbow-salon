@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { formatServicePrice, serviceCategories } from '../data/services'
-import gentsServicesPoster from '../assets/gents-services-poster.png'
-import womensServicesPoster from '../assets/women-services-poster.png'
-import storefrontCloseup from '../assets/services-banner/services-storefront-closeup.png'
-import storefrontWide from '../assets/services-banner/services-storefront-wide.png'
+import gentsServicesPoster from '../assets/gents-services-poster.webp'
+import womensServicesPoster from '../assets/women-services-poster.webp'
+import storefrontCloseup from '../assets/services-banner/services-storefront-closeup.webp'
+import storefrontWide from '../assets/services-banner/services-storefront-wide.webp'
 
 const serviceBannerSlides = [
   { src: gentsServicesPoster, alt: 'Rainbow Gents Salon service menu and prices' },
@@ -52,7 +52,7 @@ function ServicesBannerCarousel() {
         key={slide.src}
         aria-hidden={index !== activeIndex}
       >
-        <img src={slide.src} alt={slide.alt} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" draggable="false" />
+        <img src={slide.src} alt={slide.alt} loading={index === 0 ? 'eager' : 'lazy'} fetchPriority={index === 0 ? 'high' : 'auto'} decoding="async" draggable="false" />
       </div>)}
     </div>
     <div className="services-banner-controls" role="group" aria-label="Choose a service banner photo">

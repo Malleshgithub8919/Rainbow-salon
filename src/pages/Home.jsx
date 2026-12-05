@@ -6,15 +6,15 @@ import { WhatsAppIcon } from '../components/common/BrandIcons'
 import ServicesSection from '../components/services/ServicesSection'
 import { galleryItems } from '../data/gallery'
 import { whatsappUrl } from '../utils/whatsapp'
-import storefrontTwo from '../assets/salon-storefront-2.png'
-import homeServicesBanner from '../assets/home-banner/salon-services-banner.png'
-import rainbowSalonBanner from '../assets/contact-banner.png'
-import salonRoom from '../assets/about-salon-room.png'
-import womenServicesPoster from '../assets/women-services-poster.png'
-import womenServicesPhotos from '../assets/women-services-photos.png'
-import gentsServicesPoster from '../assets/gents-services-poster.png'
-import salonStylingChairDetail from '../assets/gallery/salon-styling-chair-detail.png'
-import salonReception from '../assets/gallery/salon-reception.png'
+import storefrontTwo from '../assets/salon-storefront-2.webp'
+import homeServicesBanner from '../assets/home-banner/salon-services-banner.webp'
+import rainbowSalonBanner from '../assets/contact-banner.webp'
+import salonRoom from '../assets/about-salon-room.webp'
+import womenServicesPoster from '../assets/women-services-poster.webp'
+import womenServicesPhotos from '../assets/women-services-photos.webp'
+import gentsServicesPoster from '../assets/gents-services-poster.webp'
+import salonStylingChairDetail from '../assets/gallery/salon-styling-chair-detail.webp'
+import salonReception from '../assets/gallery/salon-reception.webp'
 
 const homeBannerSlides = [
   { src: homeServicesBanner, alt: 'Rainbow salon services and salon interior banner', width: 1365, height: 768 },
@@ -83,7 +83,8 @@ function HomeBannerCarousel() {
           src={slide.src}
           alt={slide.alt}
           draggable="false"
-          loading="eager"
+          loading={index === 0 ? 'eager' : 'lazy'}
+          fetchPriority={index === 0 ? 'high' : 'auto'}
           decoding="async"
           aria-hidden={index !== activeIndex}
         />)}
@@ -135,7 +136,7 @@ function ServiceImagesCarousel({ slides, label }) {
   >
     <div className="home-service-carousel-track" style={{ transform: `translateX(-${activeIndex * 100}%)` }}>
       {slides.map((slide, index) => <div className="home-service-carousel-slide" key={slide.src} aria-hidden={index !== activeIndex}>
-        <img src={slide.src} alt={slide.alt} loading="lazy" decoding="async" />
+        <img src={slide.src} alt={slide.alt} loading={index === 0 ? 'eager' : 'lazy'} fetchPriority={index === 0 ? 'high' : 'auto'} decoding="async" />
       </div>)}
     </div>
     <div className="home-service-carousel-controls" role="group" aria-label={`Choose a ${label} image`}>

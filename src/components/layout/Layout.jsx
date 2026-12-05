@@ -23,7 +23,7 @@ export default function Layout({ children }) {
       <header className="header">
         <div className="nav-shell">
           <NavLink to="/" className="brand" aria-label="Rainbow Luxury home">
-            <img className="brand-logo" src="/images/rainbow-logo.png" alt="" />
+            <img className="brand-logo" src="/images/rainbow-logo.webp" alt="" fetchPriority="high" decoding="async" />
           </NavLink>
           <nav className={open ? 'nav-links open' : 'nav-links'} aria-label="Main navigation">
             {links.map(([to,label]) => <NavLink key={to} to={to} end={to === '/'}>{label}</NavLink>)}
@@ -42,7 +42,7 @@ export default function Layout({ children }) {
         <div className="container footer-grid">
           <div className="footer-brand-column">
             <NavLink to="/" className="brand footer-brand" aria-label="Rainbow Luxury home">
-              <img className="brand-logo footer-brand-logo" src="/images/rainbow-logo.png" alt="" />
+              <img className="brand-logo footer-brand-logo" src="/images/rainbow-logo.webp" alt="" loading="lazy" decoding="async" />
             </NavLink>
             <p className="footer-brand-name">Rainbow Luxury Unisex Salon &amp; Spa</p>
             <p className="footer-tagline">Luxury hair, beauty &amp; spa experiences in Jangareddygudem.</p>

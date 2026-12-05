@@ -6,7 +6,7 @@ import { toDateInputValue, formatDate } from '../utils/dateUtils'
 import { isValidIndianMobile } from '../utils/validation'
 import { whatsappUrl } from '../utils/whatsapp'
 import { WhatsAppIcon } from '../components/common/BrandIcons'
-import contactBanner from '../assets/contact-banner.png'
+import contactBanner from '../assets/contact-banner.webp'
 import '../styles/booking.css'
 
 const formatINR = amount => `₹${amount.toLocaleString('en-IN')}`
@@ -67,7 +67,7 @@ export default function Booking() {
     <div className="booking-heading">
       <span className="eyebrow">Appointment request</span>
       <h1>Plan your visit</h1>
-      <img className="booking-banner-image" src={contactBanner} alt="Rainbow Luxury Unisex Salon & Spa services and brand banner"/>
+      <img className="booking-banner-image" src={contactBanner} alt="Rainbow Luxury Unisex Salon & Spa services and brand banner" loading="eager" fetchPriority="high" decoding="async"/>
     </div>
     <div className="booking-layout">
       <aside className="booking-progress">{['Category', 'Services', 'Summary', 'Date', 'Time', 'Details', 'Review'].map((label, index) =>

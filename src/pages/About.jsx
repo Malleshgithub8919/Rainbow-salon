@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import SectionHeading from '../components/common/SectionHeading'
 import { Heart, ShieldCheck, Users } from 'lucide-react'
-import stylingStations from '../assets/about-banner/about-styling-stations.png'
-import facialTreatmentMachine from '../assets/about-banner/about-facial-treatment-machine.png'
-import salonReception from '../assets/gallery/salon-reception.png'
-import hairStylingPhoto from '../assets/about-values/about-hair-styling.png'
-import spaTreatmentRoomPhoto from '../assets/about-values/about-spa-treatment-room.png'
-import welcomeAreaPhoto from '../assets/about-values/about-welcome-area.png'
-import stylingAreaPhoto from '../assets/about-values/about-styling-area.png'
+import stylingStations from '../assets/about-banner/about-styling-stations.webp'
+import facialTreatmentMachine from '../assets/about-banner/about-facial-treatment-machine.webp'
+import salonReception from '../assets/gallery/salon-reception.webp'
+import hairStylingPhoto from '../assets/about-values/about-hair-styling.webp'
+import spaTreatmentRoomPhoto from '../assets/about-values/about-spa-treatment-room.webp'
+import welcomeAreaPhoto from '../assets/about-values/about-welcome-area.webp'
+import stylingAreaPhoto from '../assets/about-values/about-styling-area.webp'
 import '../styles/about.css'
 
 const aboutBannerSlides = [
@@ -61,7 +61,7 @@ function AboutBannerCarousel() {
         key={slide.src}
         aria-hidden={index !== activeIndex}
       >
-        <img src={slide.src} alt={slide.alt} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" draggable="false" />
+        <img src={slide.src} alt={slide.alt} loading={index === 0 ? 'eager' : 'lazy'} fetchPriority={index === 0 ? 'high' : 'auto'} decoding="async" draggable="false" />
       </div>)}
     </div>
     <div className="about-banner-controls" role="group" aria-label="Choose an About page photo">
