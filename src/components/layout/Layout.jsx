@@ -4,10 +4,38 @@ import { Menu, Moon, Sun, Phone, MapPin, Clock, X } from 'lucide-react'
 import { useTheme } from '../../context/ThemeContext'
 import { PHONE_NUMBER, whatsappUrl } from '../../utils/whatsapp'
 import { InstagramIcon, WhatsAppIcon } from '../common/BrandIcons'
+import galleryBanner from '../../assets/gallery-banner.webp'
 
 const links = [
   ['/', 'Home'], ['/about', 'About'], ['/services', 'Services'], ['/gallery', 'Gallery'], ['/contact', 'Contact'], ['/booking', 'Slot Booking']
 ]
+
+const pageMetadata = {
+  '/': {
+    title: 'Rainbow Luxury Unisex Salon & Spa | Jangareddygudem',
+    description: 'Visit Rainbow Luxury Unisex Salon & Spa in Jangareddygudem for haircuts, styling, beauty treatments, makeup and relaxing spa services.',
+  },
+  '/about': {
+    title: 'About Rainbow Luxury Unisex Salon & Spa | Jangareddygudem',
+    description: 'Get to know Rainbow Luxury Unisex Salon & Spa, a welcoming local destination for hair, beauty and spa care in Jangareddygudem.',
+  },
+  '/services': {
+    title: 'Salon, Beauty & Spa Services | Rainbow Jangareddygudem',
+    description: 'Explore women’s and gents’ haircut, styling, grooming, beauty and spa services at Rainbow Luxury Unisex Salon & Spa in Jangareddygudem.',
+  },
+  '/gallery': {
+    title: 'Salon & Spa Gallery | Rainbow Jangareddygudem',
+    description: 'See the salon interiors, styling spaces, beauty products and spa experience at Rainbow Luxury Unisex Salon & Spa in Jangareddygudem.',
+  },
+  '/contact': {
+    title: 'Contact & Location | Rainbow Salon Jangareddygudem',
+    description: 'Find Rainbow Luxury Unisex Salon & Spa on Aswaraopeta Road, opposite HP Petrol Bunk, Jangareddygudem. Open daily from 7 AM to 10 PM.',
+  },
+  '/booking': {
+    title: 'Request an Appointment | Rainbow Salon Jangareddygudem',
+    description: 'Request a salon or spa appointment at Rainbow Luxury Unisex Salon & Spa in Jangareddygudem. The team will confirm your request on WhatsApp.',
+  },
+}
 
 export default function Layout({ children }) {
   const [open, setOpen] = useState(false)
@@ -15,8 +43,20 @@ export default function Layout({ children }) {
   const location = useLocation()
   useEffect(() => { setOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }) }, [location.pathname])
   useEffect(() => {
-    const page = links.find(([path]) => path === location.pathname)?.[1] || 'Not Found'
-    document.title = `${page} | Rainbow Luxury Unisex Salon & Spa`
+    const metadata = pageMetadata[location.pathname] || {
+      title: 'Page Not Found | Rainbow Luxury Unisex Salon & Spa',
+      description: 'The page you are looking for could not be found. Visit Rainbow Luxury Unisex Salon & Spa in Jangareddygudem.',
+    }
+    const imageUrl = new URL(galleryBanner, window.location.origin).href
+    document.title = metadata.title
+    document.querySelector('meta[name="description"]')?.setAttribute('content', metadata.description)
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', metadata.title)
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', metadata.description)
+    document.querySelector('meta[property="og:image"]')?.setAttribute('content', imageUrl)
+    document.querySelector('meta[property="og:image:alt"]')?.setAttribute('content', 'Rainbow Luxury Unisex Salon & Spa salon, beauty and spa services banner')
+    document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', metadata.title)
+    document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', metadata.description)
+    document.querySelector('meta[name="twitter:image"]')?.setAttribute('content', imageUrl)
   }, [location.pathname])
   return (
     <>
@@ -49,12 +89,12 @@ export default function Layout({ children }) {
           </div>
           <section className="footer-location">
             <h3>Visit us</h3>
-            <p><MapPin size={18} /><span>Aswaraopeta Rd, Seshadri Nagar<br />Jangareddygudem, Andhra Pradesh 534447</span></p>
+            <p><MapPin size={18} /><span>Aswaraopeta Road, opposite HP Petrol Bunk<br />Jangareddygudem, Andhra Pradesh 534447</span></p>
           </section>
           <section className="footer-contact">
             <h3>Contact</h3>
             <a className="footer-contact-link" href="tel:+919640737233"><Phone size={18} className="call-brand-icon" /><span>{PHONE_NUMBER}</span></a>
-            <p className="footer-hours"><Clock size={18} /><span>Open daily until 10:00 PM</span></p>
+            <p className="footer-hours"><Clock size={18} /><span>Open daily · 7:00 AM – 10:00 PM</span></p>
             <a className="footer-contact-link" href="https://www.instagram.com/rainbow_unisex_salon_jrg?knvt=ZGQ5c2hyY25zeDE5" target="_blank" rel="noreferrer"><InstagramIcon size={18} className="instagram-brand-icon" /><span>Follow us on Instagram</span></a>
           </section>
         </div>

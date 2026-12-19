@@ -33,7 +33,7 @@ const gentsServiceSlides = [
 ]
 
 const homeGalleryItems = galleryItems.filter(item => item.showOnHome)
-const mapLocationQuery = encodeURIComponent('Rainbow Luxury Unisex Salon & Spa, Aswaraopeta Rd, opposite HP Petrol Bunk, Seshadri Nagar, Jangareddygudem, Andhra Pradesh 534447')
+const mapLocationQuery = encodeURIComponent('Rainbow Luxury Unisex Salon & Spa, Aswaraopeta Road, opposite HP Petrol Bunk, Jangareddygudem, Andhra Pradesh 534447')
 const mapEmbedUrl = `https://www.google.com/maps?q=${mapLocationQuery}&output=embed`
 const mapDirectionsUrl = `https://www.google.com/maps/search/?api=1&query=${mapLocationQuery}`
 
@@ -259,11 +259,11 @@ export default function Home() {
             <h3>We look forward to welcoming you.</h3>
             <div className="home-location-address">
               <MapPin size={20} aria-hidden="true" />
-              <p>Aswaraopeta Rd, opposite HP Petrol Bunk,<br />Seshadri Nagar, Jangareddygudem,<br />Andhra Pradesh 534447</p>
+              <p>Aswaraopeta Road, opposite HP Petrol Bunk,<br />Jangareddygudem, Andhra Pradesh 534447</p>
             </div>
             <div className="home-location-hours">
               <Clock size={18} aria-hidden="true" />
-              <span>Open daily · 10:00 AM – 10:00 PM</span>
+              <span>Open daily · 7:00 AM – 10:00 PM</span>
             </div>
             <a className="button home-location-directions" href={mapDirectionsUrl} target="_blank" rel="noreferrer">
               Open directions in Google Maps <ArrowRight size={16} aria-hidden="true" />
@@ -272,6 +272,6 @@ export default function Home() {
         </div>
       </div>
     </section>
-    <section className="section hours-section"><div className="container hours-grid"><div><span className="eyebrow">Plan your visit</span><h2>Open every day,<br/>until 10:00 PM.</h2><p><Clock size={18}/> Monday – Sunday · 10:00 AM – 10:00 PM</p></div><div className="booking-panel"><h3>Ready for your next look?</h3><p>Send a request and the salon team will confirm through WhatsApp.</p><a className="button" href={whatsappUrl('Hello, I would like to book an appointment at Rainbow Luxury Salon & Spa.')} target="_blank" rel="noreferrer"><WhatsAppIcon size={18} className="whatsapp-brand-icon" />Request appointment</a></div></div></section>
+    <section className="section hours-section"><div className="container hours-grid"><div><span className="eyebrow">Plan your visit</span><h2>Open every day,<br/>until 10:00 PM.</h2><p><Clock size={18}/> Monday – Sunday · 7:00 AM – 10:00 PM</p></div><div className="booking-panel"><h3>Ready for your next look?</h3><p>Send a request and the salon team will confirm through WhatsApp.</p><a className="button" href={whatsappUrl('Hello, I would like to book an appointment at Rainbow Luxury Salon & Spa.')} target="_blank" rel="noreferrer"><WhatsAppIcon size={18} className="whatsapp-brand-icon" />Request appointment</a></div></div></section>
   </>
 }
