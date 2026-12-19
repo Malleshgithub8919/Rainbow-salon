@@ -8,7 +8,7 @@ import { galleryItems } from '../data/gallery'
 import { whatsappUrl } from '../utils/whatsapp'
 import storefrontTwo from '../assets/salon-storefront-2.webp'
 import homeServicesBanner from '../assets/home-banner/salon-services-banner.webp'
-import rainbowSalonBanner from '../assets/contact-banner.webp'
+import rainbowWideBanner from '../assets/home-banner/rainbow-wide-banner.webp'
 import salonRoom from '../assets/about-salon-room.webp'
 import womenServicesPoster from '../assets/women-services-poster.webp'
 import womenServicesPhotos from '../assets/women-services-photos.webp'
@@ -17,8 +17,8 @@ import salonStylingChairDetail from '../assets/gallery/salon-styling-chair-detai
 import salonReception from '../assets/gallery/salon-reception.webp'
 
 const homeBannerSlides = [
-  { src: homeServicesBanner, alt: 'Rainbow salon services and salon interior banner', width: 1365, height: 768 },
-  { src: rainbowSalonBanner, alt: 'Rainbow Luxury Unisex Salon & Spa services banner', width: 2000, height: 640 },
+  { src: rainbowWideBanner, mobileSrc: homeServicesBanner, alt: 'Rainbow Luxury Unisex Salon & Spa full-width services banner', width: 2172, height: 724, mobileWidth: 1365, mobileHeight: 768 },
+  { src: homeServicesBanner, alt: 'Rainbow salon services and salon interior banner', width: 1365, height: 768, mobileWidth: 1365, mobileHeight: 768 },
 ]
 
 const womenServiceSlides = [
@@ -65,6 +65,7 @@ function HomeBannerCarousel() {
       style={{
         '--banner-image': `url("${activeSlide.src}")`,
         '--banner-aspect-ratio': `${activeSlide.width} / ${activeSlide.height}`,
+        '--banner-mobile-aspect-ratio': `${activeSlide.mobileWidth || activeSlide.width} / ${activeSlide.mobileHeight || activeSlide.height}`,
       }}
       role="region"
       aria-roledescription="carousel"
@@ -77,17 +78,21 @@ function HomeBannerCarousel() {
       }}
     >
       <div className="home-banner-slides">
-        {homeBannerSlides.map((slide, index) => <img
+        {homeBannerSlides.map((slide, index) => <picture
           className={`home-banner-slide${index === activeIndex ? ' active' : ''}`}
           key={slide.src}
-          src={slide.src}
-          alt={slide.alt}
-          draggable="false"
-          loading={index === 0 ? 'eager' : 'lazy'}
-          fetchPriority={index === 0 ? 'high' : 'auto'}
-          decoding="async"
           aria-hidden={index !== activeIndex}
-        />)}
+        >
+          {slide.mobileSrc && <source media="(max-width: 600px)" srcSet={slide.mobileSrc} />}
+          <img
+            src={slide.src}
+            alt={slide.alt}
+            draggable="false"
+            loading={index === 0 ? 'eager' : 'lazy'}
+            fetchPriority={index === 0 ? 'high' : 'auto'}
+            decoding="async"
+          />
+        </picture>)}
       </div>
       <div className="home-banner-controls" role="group" aria-label="Choose a home banner">
         {homeBannerSlides.map((slide, index) => <button
